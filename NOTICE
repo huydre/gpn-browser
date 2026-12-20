@@ -1,0 +1,8 @@
+GPN browser core
+
+Build scripts derived from ungoogled-chromium-macos
+  https://github.com/ungoogled-software/ungoogled-chromium-macos (BSD-3-Clause, see LICENSE)
+Patches and build tooling from ungoogled-chromium (submodule)
+  https://github.com/ungoogled-software/ungoogled-chromium (BSD-3-Clause)
+Fingerprint patches will be ported from fingerprint-chromium
+  https://github.com/adryfish/fingerprint-chromium (BSD-3-Clause); each ported patch credits its source.

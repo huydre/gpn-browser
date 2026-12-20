@@ -1,0 +1,19 @@
+name: Build GPN browser core (macOS arm64)
+# Manual only: every run is billed (private repository).
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label (macos-latest = GitHub standard M1; depot-macos-latest needs a Depot account)"
+        required: true
+        default: macos-latest
+        type: string
+
+jobs:
+  build:
+    name: Build arm64
+    uses: ./.github/workflows/building.yml
+    secrets: inherit
+    with:
+      arch: arm64
+      os: ${{ inputs.runner }}
