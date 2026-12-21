@@ -27,7 +27,16 @@ fi
 
 sign() {
   if (( _ad_hoc )); then
-    codesign --sign - --force "$@"
+    # Ad-hoc signatures carry no Team ID. Under the hardened runtime macOS then
+    # refuses to map the bundled dylibs ("different Team IDs"), so the browser
+    # never starts. Sign ad-hoc without --options, like stock ad-hoc builds.
+    local _args=()
+    while (( $# )); do
+      if [[ "$1" == --options ]]; then shift 2; continue; fi
+      if [[ "$1" == --options=* ]]; then shift; continue; fi
+      _args+=("$1"); shift
+    done
+    codesign --sign - --force "${_args[@]}"
   else
     codesign --sign "$MACOS_CERTIFICATE_NAME" --force --timestamp "$@"
   fi
